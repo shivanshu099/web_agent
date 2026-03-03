@@ -1,0 +1,101 @@
+{
+  "rules": [
+    {
+      "name": "Open URL",
+      "trigger": "open_url",
+      "action": {
+        "type": "tool",
+        "tool": "open_url",
+        "args": {
+          "url": "{{url}}"
+        }
+      }
+    },
+    {
+      "name": "Click Element",
+      "trigger": "click_element",
+      "action": {
+        "type": "tool",
+        "tool": "click_element",
+        "args": {
+          "selector": "{{selector}}"
+        }
+      }
+    },
+    {
+      "name": "Type Text",
+      "trigger": "type_text",
+      "action": {
+        "type": "tool",
+        "tool": "type_text",
+        "args": {
+          "data": "{{selector}}|||{{text}}"
+        }
+      }
+    },
+    {
+      "name": "Scroll Page",
+      "trigger": "scroll_page",
+      "action": {
+        "type": "tool",
+        "tool": "scroll_page",
+        "args": {
+          "pixels": "{{pixels}}"
+        }
+      }
+    },
+    {
+      "name": "Scroll to Bottom",
+      "trigger": "scroll_to_bottom",
+      "action": {
+        "type": "tool",
+        "tool": "scroll_to_bottom",
+        "args": {}
+      }
+    },
+    {
+      "name": "Take Screenshot",
+      "trigger": "screenshot",
+      "action": {
+        "type": "tool",
+        "tool": "take_screenshot",
+        "args": {
+          "path": "cursor_screenshot.png"
+        }
+      }
+    },
+    {
+      "name": "Process Screenshot with VLM",
+      "trigger": "process_image",
+      "action": {
+        "type": "tool",
+        "tool": "process_image",
+        "args": {
+          "prompt": "{{prompt}}",
+          "screenshot": "cursor_screenshot.png"
+        }
+      }
+    },
+    {
+      "name": "Fallback Screenshot on Failure",
+      "trigger": "extraction_failed",
+      "action": [
+        {
+          "type": "tool",
+          "tool": "take_screenshot",
+          "args": {
+            "path": "error_screenshot.png"
+          }
+        },
+        {
+          "type": "tool",
+          "tool": "process_image",
+          "args": {
+            "prompt": "Analyze this page screenshot and extract relevant info",
+            "screenshot": "error_screenshot.png"
+          }
+        }
+      ]
+    }
+  ]
+}

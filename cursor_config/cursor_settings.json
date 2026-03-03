@@ -1,0 +1,33 @@
+{
+  "browser": {
+    "type": "chromium",
+    "headless": false,
+    "window_size": {
+      "width": 1440,
+      "height": 900
+    },
+    "default_timeout": 30000
+  },
+  "agent": {
+    "name": "SmartWebAgent",
+    "description": "Automates web tasks with cursor control, screenshot, and VLM support.",
+    "max_concurrent_tasks": 1,
+    "enable_debug": true
+  },
+  "interaction": {
+    "scroll_behavior": "smooth",
+    "click_delay_ms": 200,
+    "type_delay_ms": 50,
+    "auto_scroll": true,
+    "auto_screenshot_on_failure": true
+  },
+  "tools": {
+    "click": "click_element",
+    "type": "type_text",
+    "scroll": "scroll_page",
+    "scroll_bottom": "scroll_to_bottom",
+    "screenshot": "take_screenshot",
+    "process_image": "process_image",
+    "run_js": "run_javascript"
+  }
+}
